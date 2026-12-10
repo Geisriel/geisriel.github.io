@@ -13,7 +13,7 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const projects = await getCollection("project");
+  const projects = await getCollection("project", (p) => !p.data.comingSoon);
   return projects.map((project) => ({
     params: { id: project.id },
     props: { project },

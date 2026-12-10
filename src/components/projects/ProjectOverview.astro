@@ -7,7 +7,7 @@ type Project = InferEntrySchema<"project">;
 
 type Props = Pick<
   Project,
-  "title" | "slug" | "subtitle" | "featureImageSmall" | "featureImageLarge"
+  "title" | "slug" | "subtitle" | "featureImageSmall" | "featureImageLarge" | "comingSoon"
 > & {
   orientation?: "captionLeft" | "captionRight";
 };
@@ -18,15 +18,19 @@ const {
   subtitle,
   featureImageSmall,
   featureImageLarge,
+  comingSoon = false,
   orientation = "captionLeft",
 } = Astro.props;
+
+const Wrapper = comingSoon ? "div" : "a";
 ---
 
 <div class="relative">
-  <a
-    href={`/projects/${slug}`}
+  <Wrapper
+    href={comingSoon ? undefined : `/projects/${slug}`}
     class:list={[
-      "flex flex-col md:flex-row gap-8 js-project-container js-hover-trigger relative",
+      "flex flex-col md:flex-row gap-8 relative",
+      { "js-project-container js-hover-trigger": !comingSoon },
       { "md:flex-row-reverse": orientation === "captionRight" },
     ]}
   >
@@ -41,7 +45,7 @@ const {
           </Typography>
         </div>
         {
-          featureImageSmall && (
+          featureImageSmall && !comingSoon && (
             <div class="relative">
               <Image
                 src={featureImageSmall}
@@ -58,27 +62,34 @@ const {
     <div class="md:flex-grow md:min-w-[65%] md:max-w-[65%]">
       {
         featureImageLarge && (
-          <div class="relative">
+          <div class="relative overflow-hidden rounded-xl">
             <Image
               src={featureImageLarge}
               alt={`${title} feature image 2`}
               loading="lazy"
-              class="w-full rounded-xl bg-slate-100"
+              class:list={["w-full rounded-xl bg-slate-100", { "blur-sm scale-105 opacity-90": comingSoon }]}
             />
+            {comingSoon && (
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="rounded-full bg-white/90 px-6 py-3 text-sm md:text-base font-semibold uppercase tracking-widest text-gray-900 shadow-lg">
+                  Coming soon
+                </span>
+              </div>
+            )}
           </div>
         )
       }
     </div>
-  </a>
+  </Wrapper>
 
-  <div
+  {!comingSoon && <div
     class="js-floating-view-button z-50 rounded-sm pointer-events-none opacity-0 fixed bg-white/40 backdrop-blur-sm
  p-1 transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200 shadow-lg"
   >
     <div class="bg-white px-6 py-2 text-black text-xs rounded-sm">
       View Project
     </div>
-  </div>
+  </div>}
 </div>
 
 <script>

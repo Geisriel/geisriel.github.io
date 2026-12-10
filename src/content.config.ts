@@ -18,6 +18,7 @@ const projectCollection = defineCollection({
       detailImageHero: image().optional(),
       detailImageOverlay: image().optional(),
       headerLayout: z.enum(["centered", "imageLeft"]).optional().default("centered"),
+      comingSoon: z.boolean().optional().default(false),
       publishDate: z.date(),
       description: z.string(),
     }),
