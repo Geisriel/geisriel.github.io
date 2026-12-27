@@ -15,7 +15,7 @@ employers — it needs to communicate credibility.
 - Astro 5, MDX, TypeScript (strict)
 - Tailwind CSS v4 via Vite plugin — no tailwind.config.js, config lives in global.css
 - Motion library for scroll animations
-- Font: Figtree (loaded via global.css)
+- Font: Albert Sans, self-hosted via `@fontsource-variable/albert-sans` (imported in global.css)
 
 ## Path aliases (tsconfig.json)
 - `@layouts/*` → src/layouts/
