@@ -52,6 +52,13 @@ Type scale lives in `src/styles/global.css` — edit there, not in `Typography.a
 - Image border radius: `rounded-xl` (12px) across all images and videos — matches project listing cards
 - Hiding projects: prefix any MDX file with `_` (e.g. `_draft.mdx`) to exclude it from the content collection and all routing — the glob pattern `[^_]*` skips underscore-prefixed files
 
+## Redesign (started 27 Dec 2026)
+- A significant site redesign is in progress on the `redesign-2027` branch. `main` stays live and unchanged by it until the branch is deliberately merged.
+- Brief and review are local only (gitignored): `Claude outputs/redesign-brief.md` and `Claude outputs/redesign-review.md`. Where the brief differs from this file, the brief wins.
+- To see what changed and when: `git log main..redesign-2027` (commits), `git diff main...redesign-2027` (full diff). One commit per approved step; commit messages are prefixed `Redesign step N:`.
+- Housekeeping: the merged `feat/section-component` branch was deleted on 27 Dec 2026 (its commit `0ddfd31` is in `main`).
+- When the redesign is merged, replace this section with a one-line summary and the merge date.
+
 ## Deployment
 - Live site: https://geisriel.github.io
 - Deploys automatically via GitHub Actions on every push to `main` (`.github/workflows/deploy.yml`)

@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # inbox for dropping assets to be moved into the project
 INBOX/
+
+# local working notes and briefs (not for the repo)
+Claude outputs/
