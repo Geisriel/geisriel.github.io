@@ -1,0 +1,180 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, type CollectionEntry } from "astro:content";
+
+type Project = CollectionEntry<"project">;
+
+// Coming-soon projects are left out until their `comingSoon` flag is removed.
+const projects: Project[] = (
+  await getCollection("project", (p) => !p.data.comingSoon)
+).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<section aria-label="Selected projects" class="project-carousel">
+  <ul
+    class="carousel-track flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:gap-6"
+    data-carousel-track
+  >
+    {
+      projects.map((project) => {
+        const { title, subtitle, slug, company, companyLogo, featureImageLarge } = project.data;
+        return (
+          <li class="carousel-card shrink-0 snap-start">
+            <a
+              href={`/projects/${slug}`}
+              class="group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-gray-100 md:aspect-[5/4]"
+            >
+              <Image
+                src={featureImageLarge}
+                alt=""
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 768px) 42vw, 82vw"
+                class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 pb-5 pt-24 text-white md:px-8 md:pb-8">
+                <div class="mb-3 flex items-center gap-3">
+                  {companyLogo && (
+                    <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
+                      <Image src={companyLogo} alt="" width={20} height={20} class="size-5 object-contain" />
+                    </span>
+                  )}
+                  <span class="text-lg font-medium">{company ?? title}</span>
+                </div>
+                <p class="line-clamp-2 text-sm text-white/90 md:line-clamp-3 md:text-base">{subtitle}</p>
+              </div>
+              <span class="sr-only">{title}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <!-- Mobile only: arrows and dots (md and up scrolls by trackpad, swipe or keyboard) -->
+  <div class="mt-6 flex items-center justify-between px-6 md:hidden">
+    <button
+      type="button"
+      data-carousel-prev
+      class="inline-flex size-12 items-center justify-center rounded-full border border-ink text-ink disabled:opacity-30"
+    >
+      <span class="sr-only">Previous project</span>
+      <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+      </svg>
+    </button>
+    <div class="flex items-center gap-1" data-carousel-dots>
+      {
+        projects.map((project, i) => (
+          <button
+            type="button"
+            data-carousel-dot={i}
+            class="group flex size-6 items-center justify-center"
+          >
+            <span class="sr-only">Go to project {i + 1}: {project.data.title}</span>
+            <span class="block size-2 rounded-full bg-gray-300 group-aria-[current=true]:bg-ink" />
+          </button>
+        ))
+      }
+    </div>
+    <button
+      type="button"
+      data-carousel-next
+      class="inline-flex size-12 items-center justify-center rounded-full border border-ink text-ink disabled:opacity-30"
+    >
+      <span class="sr-only">Next project</span>
+      <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  .project-carousel {
+    /* Left edge of the page content, so the first card lines up with the headline */
+    --gutter: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .project-carousel {
+      --gutter: calc(max(0px, (100vw - 80rem) / 2) + 4rem);
+    }
+  }
+
+  .carousel-track {
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mobile: one card with the next one peeking in. Desktop: neighbours peek on both sides. */
+  .carousel-card {
+    width: 82vw;
+  }
+
+  @media (min-width: 768px) {
+    .carousel-card {
+      width: 42vw;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .carousel-card {
+      width: 40vw;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".project-carousel").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-carousel-track]");
+    const prev = root.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-carousel-next]");
+    const dots = root.querySelectorAll<HTMLButtonElement>("[data-carousel-dot]");
+    if (!track) return;
+
+    const cards = Array.from(track.children) as HTMLElement[];
+
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft);
+
+    const current = () => {
+      // At the far right the last card can never reach the left edge, so count it as current
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) return cards.length - 1;
+      // Otherwise: the card whose left edge is closest to the scroll position
+      const x = track.scrollLeft + pad();
+      let best = 0;
+      cards.forEach((card, i) => {
+        if (Math.abs(card.offsetLeft - x) < Math.abs(cards[best].offsetLeft - x)) best = i;
+      });
+      return best;
+    };
+
+    const goTo = (i: number) => {
+      const index = Math.max(0, Math.min(cards.length - 1, i));
+      track.scrollTo({ left: cards[index].offsetLeft - pad() });
+    };
+
+    const update = () => {
+      const i = current();
+      dots.forEach((dot, d) => dot.setAttribute("aria-current", String(d === i)));
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === cards.length - 1;
+    };
+
+    prev?.addEventListener("click", () => goTo(current() - 1));
+    next?.addEventListener("click", () => goTo(current() + 1));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    update();
+  });
+</script>
