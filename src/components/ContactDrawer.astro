@@ -1,0 +1,149 @@
+---
+import { Button } from "@ui-library";
+
+const email = "mail@gabriel-brueckner.com";
+const calendar =
+  "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0_sdJRdyctnHs2Vys8RAf8k8rWNtaHXRaxvUNOqwKOPd_WX1Lx-SP-97Q3RU55vz3R30CkdA4v";
+---
+
+<!--
+  Contact side drawer. Native <dialog>: Escape, focus trapping and an inert
+  page behind it come from the browser.
+  Open it from anywhere with an element that has `data-contact-open`
+  (keep a real href, e.g. mailto:, as the no-JS fallback).
+  To add a contact method, add another item in the list below.
+-->
+<dialog id="contact-drawer" class="contact-drawer" aria-labelledby="contact-drawer-title">
+  <div class="flex h-full flex-col p-6 md:p-10">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="contact-drawer-title" class="heading3">Contact</h2>
+      <button
+        type="button"
+        data-contact-close
+        class="-mr-2 -mt-2 inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-gray-100"
+      >
+        <span class="sr-only">Close contact</span>
+        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <p class="body mt-6 text-muted">How would you like to get in touch?</p>
+
+    <ul class="mt-8 flex flex-col items-start gap-4">
+      <li>
+        <Button
+          href={calendar}
+          text="Schedule a call"
+          variant="primary"
+          umamiEvent="contact-click"
+          target="_blank"
+        />
+      </li>
+      <li>
+        <Button href={`mailto:${email}`} text="Email me" variant="secondary" umamiEvent="contact-click" />
+      </li>
+    </ul>
+
+    <p class="mt-8 text-sm text-muted">{email}</p>
+  </div>
+</dialog>
+
+<style>
+  .contact-drawer {
+    margin: 0 0 0 auto;
+    padding: 0;
+    height: 100dvh;
+    max-height: none;
+    width: min(100%, 28rem);
+    border: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    transform: translateX(100%);
+    transition:
+      transform 0.3s ease,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  .contact-drawer[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .contact-drawer[open] {
+      transform: translateX(100%);
+    }
+  }
+
+  .contact-drawer::backdrop {
+    background: rgb(0 0 0 / 0.4);
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  .contact-drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .contact-drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-drawer,
+    .contact-drawer::backdrop {
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Stop the page scrolling behind the open drawer */
+  body:has(dialog.contact-drawer[open]) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const drawer = document.getElementById("contact-drawer") as HTMLDialogElement | null;
+
+  if (drawer) {
+    document.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+
+      if (target.closest("[data-contact-open]")) {
+        event.preventDefault();
+
+        // Close the mobile nav menu if it is open
+        const menuButton = document.querySelector<HTMLElement>("[aria-controls='mobile-menu']");
+        if (menuButton?.getAttribute("aria-expanded") === "true") menuButton.click();
+
+        drawer.showModal();
+        return;
+      }
+
+      if (target.closest("[data-contact-close]")) {
+        drawer.close();
+        return;
+      }
+
+      // Click on the dimmed area outside the panel
+      if (target === drawer) {
+        const rect = drawer.getBoundingClientRect();
+        const outside =
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom;
+        if (outside) drawer.close();
+      }
+    });
+  }
+</script>
