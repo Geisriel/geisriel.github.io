@@ -1,55 +1,19 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import { Button } from "@ui-library";
 import { Image } from "astro:assets";
-import heroImage from "../images/heroLanding.png";
-import teamImage from "../images/gabrielClimateEdgeTeam.png";
 import testimonialCaitlin from "../images/testimonialCaitlin.png";
 import testimonialLeo from "../images/testimonialLeo.png";
-import TextImageBlock from "@components/content-blocks/TextImageBlock/TextImageBlock.astro";
 ---
 
 <Layout title="Gabriel Brueckner — Strategic Product Builder">
   <main>
-    <section class="bg-[#F4F1ED] min-h-[90vh] flex items-center">
-      <div class="mx-auto w-full max-w-7xl px-6 lg:px-16 py-20">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-
-          <!-- Text -->
-          <div class="md:col-span-6 flex flex-col gap-6">
-            <p class="text-sm text-gray-500 uppercase tracking-widest">Strategic Product Builder</p>
-            <h1 class="heading1">I build products that work for your users and your business.</h1>
-            <p class="heading4 text-gray-500">Work with me to augment your product team or as your complete end-to-end product designer.</p>
-            <div class="flex gap-x-3 gap-y-4 flex-wrap pt-2">
-              <Button href="/projects" text="View projects" variant="secondary" />
-              <Button href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0_sdJRdyctnHs2Vys8RAf8k8rWNtaHXRaxvUNOqwKOPd_WX1Lx-SP-97Q3RU55vz3R30CkdA4v" text="Schedule a call" variant="primary" umamiEvent="contact-click" target="_blank" />
-            </div>
-          </div>
-
-          <!-- Image -->
-          <div class="md:col-span-6 md:col-start-7">
-            <Image
-              src={heroImage}
-              alt="Strategic Product Design"
-              class="rounded-xl w-full object-cover"
-            />
-          </div>
-
+    <section class="bg-paper">
+      <div class="mx-auto w-full max-w-7xl px-6 lg:px-16 py-16 md:py-28">
+        <div class="flex flex-col gap-6 max-w-4xl">
+          <p class="text-sm text-gray-500 uppercase tracking-widest">Strategic Product Builder</p>
+          <h1 class="heading1">I build products that work for your users and your business.</h1>
         </div>
       </div>
-    </section>
-
-    <section class="bg-white py-16 md:py-24 mb-16 md:mb-24">
-      <TextImageBlock
-        subHeading="Strategic product design in practice"
-        heading="Turning messy problems into shippable products"
-        image={teamImage}
-        imageAlt="Gabriel Brueckner with the Climate Edge team"
-        imagePosition="right"
-        imageSize="medium"
-      >
-        <p class="body">I get involved early to help senior leaders and product teams understand the problem space before we explore solutions. I use a discovery‑led, user‑centred process, talking to customers, prototyping, and testing to clarify where product can unlock real business value. <br /><br /> From there, I design the systems and workflows, collaborate closely with leadership and engineering, and prioritise work using first‑principles thinking so we ship the right things in the right order.</p>
-      </TextImageBlock>
     </section>
 
     <section class="py-16 md:py-24 mb-16 md:mb-24">
