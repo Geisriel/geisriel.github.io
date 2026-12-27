@@ -8,6 +8,12 @@
   --color-text-heading: #111827;
   --color-text-body: #374151;
   --color-text-muted: #6b7280;
+
+  /* Redesign palette (black and white). Additive: existing gray-* usage is migrated page by page. */
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-muted: #666666; /* secondary text on paper */
+  --color-muted-on-ink: #a6a6a6; /* secondary text on ink */
 }
 
 @view-transition {

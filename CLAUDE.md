@@ -57,6 +57,8 @@ Type scale lives in `src/styles/global.css` — edit there, not in `Typography.a
 - Brief and review are local only (gitignored): `Claude outputs/redesign-brief.md` and `Claude outputs/redesign-review.md`. Where the brief differs from this file, the brief wins.
 - To see what changed and when: `git log main..redesign-2027` (commits), `git diff main...redesign-2027` (full diff). One commit per approved step; commit messages are prefixed `Redesign step N:`.
 - Housekeeping: the merged `feat/section-component` branch was deleted on 27 Dec 2026 (its commit `0ddfd31` is in `main`).
+- Palette tokens (`ink`, `paper`, `muted`, `muted-on-ink`) live in `@theme` in global.css; use them (e.g. `bg-ink`, `text-muted`) in new redesign work.
+- Open decision: a short `outcome` frontmatter field for project cards. For now cards use `subtitle`. Revisit before the home page is released.
 - When the redesign is merged, replace this section with a one-line summary and the merge date.
 
 ## Deployment
