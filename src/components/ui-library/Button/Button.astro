@@ -6,17 +6,17 @@ type Props = {
   variant?: "primary" | "secondary" | "tertiary";
   target?: string;
   umamiEvent?: string;
-  /** "dark" is for buttons placed on a black background */
-  tone?: "light" | "dark";
+  /** Light-coloured version for use on a black background */
+  onDark?: boolean;
 };
 
-const { href, text, className = "", variant = "secondary", target, umamiEvent, tone = "light" } = Astro.props;
+const { href, text, className = "", variant = "secondary", target, umamiEvent, onDark = false } = Astro.props;
 ---
 
 <a
   class={`button ${
     variant === "primary" ? "button-primary" : variant === "tertiary" ? "button-tertiary" : "button-secondary"
-  } ${tone === "dark" ? "on-dark" : ""} ${className}`}
+  } ${onDark ? "on-dark" : ""} ${className}`}
   href={href}
   target={target}
   data-umami-event={umamiEvent}
@@ -184,7 +184,7 @@ const { href, text, className = "", variant = "secondary", target, umamiEvent, t
   }
 
   /***************************************
-   * On a black background (tone="dark")
+   * On a black background (onDark)
    ***************************************/
   .on-dark.button-primary {
     color: #111827;
