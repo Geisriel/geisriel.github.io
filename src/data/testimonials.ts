@@ -1,6 +1,8 @@
 import type { ImageMetadata } from "astro";
 import caitlin from "../images/testimonialCaitlin.png";
 import leonidas from "../images/testimonialLeo.png";
+import provenanceLogo from "../content/projects/images/logos/provenance.png";
+import wattstorLogo from "../content/projects/images/logos/wattstor.svg";
 
 export interface Testimonial {
   /** Full recommendation, one string per paragraph. The card shows the first lines and a "more" link. */
@@ -8,6 +10,8 @@ export interface Testimonial {
   name: string;
   role: string;
   photo: ImageMetadata;
+  companyLogo: ImageMetadata;
+  company: string;
   profileUrl: string;
 }
 
@@ -21,6 +25,8 @@ export const testimonials: Testimonial[] = [
     name: "Caitlin Jones",
     role: "Chief Product Officer, Provenance",
     photo: caitlin,
+    companyLogo: provenanceLogo,
+    company: "Provenance",
     profileUrl: "https://www.linkedin.com/in/caitlin-jones-80b1b83b/",
   },
   {
@@ -31,6 +37,8 @@ export const testimonials: Testimonial[] = [
     name: "Leonidas Spiliopoulos",
     role: "Chief Product Officer, Wattstor",
     photo: leonidas,
+    companyLogo: wattstorLogo,
+    company: "Wattstor",
     profileUrl: "https://www.linkedin.com/in/leonidas-spiliopoulos-99a00221/",
   },
 ];
