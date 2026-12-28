@@ -34,7 +34,7 @@
    (text-ink, text-paper, text-muted, text-muted-on-ink), so a class works on light and dark.
 
    Headings:  .heading1 hero, .heading2 section, .heading3 sub-section, .heading4 card or block title
-   Text:      .body 18px reading text, .caption 16px default UI text, .small 14px meta text
+   Text:      .body 18px reading text, .caption 16px default UI text, .small 14px meta text, .xsmall 12px tags and pills
    Label:     .label small bold title above body text
    Eyebrow:   .small plus Tailwind's `uppercase` */
 @layer components {
@@ -46,6 +46,7 @@
   .body { font-size: 1.125rem; line-height: 1.75rem; }
   .caption { font-size: 1rem; line-height: 1.5rem; }
   .small { font-size: 0.875rem; line-height: 1.25rem; }
+  .xsmall { font-size: 0.75rem; line-height: 1rem; }
 
   @media (min-width: 768px) {
     .heading1 { font-size: 3.75rem; line-height: 1; }
