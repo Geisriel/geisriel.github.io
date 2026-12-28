@@ -36,7 +36,7 @@
    Headings:  .heading1 hero, .heading2 section, .heading3 sub-section, .heading4 card or block title
    Text:      .body 18px reading text, .caption 16px default UI text, .small 14px meta text, .xsmall 12px tags and pills
    Label:     .label small bold title above body text
-   Eyebrow:   .small plus Tailwind's `uppercase` */
+   Eyebrow:   .small plus a muted colour. No all caps anywhere. */
 @layer components {
   .heading1 { font-size: 3rem; line-height: 1.1; font-weight: 700; }
   .heading2 { font-size: 2.25rem; line-height: 1.1; font-weight: 600; }
