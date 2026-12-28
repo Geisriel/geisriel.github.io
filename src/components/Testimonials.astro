@@ -24,20 +24,39 @@ import { testimonials, LINKEDIN_PROFILE_URL } from "../data/testimonials";
 
     <ul class="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
       {
-        testimonials.map((t) => (
+        testimonials.map((t, i) => (
           <li>
             <figure class="flex flex-col justify-between gap-8 rounded-3xl bg-paper p-6 text-ink md:p-8">
-              <blockquote class="testimonial-quote">
-                <p class="excerpt text-base leading-relaxed md:text-lg">{t.quote}</p>
-                <details class="group">
-                  <summary class="mt-4 inline-flex cursor-pointer list-none items-center gap-2 text-base font-medium underline underline-offset-4 marker:hidden [&::-webkit-details-marker]:hidden">
-                    <span class="group-open:hidden">Read full quote</span>
-                    <span class="hidden group-open:inline">Show less</span>
-                  </summary>
-                  <div class="mt-4 space-y-4 text-base leading-relaxed md:text-lg">
-                    {t.fullQuote.map((paragraph) => <p>{paragraph}</p>)}
-                  </div>
-                </details>
+              <blockquote class="testimonial-quote text-base leading-relaxed md:text-lg" data-testimonial>
+                <p data-excerpt>
+                  {t.quote}{" "}
+                  <button
+                    type="button"
+                    data-more
+                    aria-expanded="false"
+                    aria-controls={`full-quote-${i}`}
+                    class="quote-toggle"
+                  >more</button>
+                </p>
+                <div id={`full-quote-${i}`} data-full hidden class="space-y-4">
+                  {t.fullQuote.map((paragraph, n) => (
+                    <p>
+                      {paragraph}
+                      {n === t.fullQuote.length - 1 && (
+                        <>
+                          {" "}
+                          <button
+                            type="button"
+                            data-less
+                            aria-expanded="true"
+                            aria-controls={`full-quote-${i}`}
+                            class="quote-toggle"
+                          >less</button>
+                        </>
+                      )}
+                    </p>
+                  ))}
+                </div>
               </blockquote>
               <figcaption class="flex items-center gap-5">
                 <Image
@@ -68,8 +87,56 @@ import { testimonials, LINKEDIN_PROFILE_URL } from "../data/testimonials";
 </section>
 
 <style is:global>
-  /* When the full quote is open it replaces the excerpt */
-  .testimonial-quote:has(details[open]) .excerpt {
-    display: none;
+  /* Inline "more" / "less" links at the end of the text */
+  .quote-toggle {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 500;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .quote-toggle:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .quote-toggle:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 </style>
+
+<!-- Without JavaScript the toggles do nothing, so show the full quote instead -->
+<noscript>
+  <style>
+    [data-excerpt] { display: none; }
+    [data-full] { display: block !important; }
+    .quote-toggle { display: none; }
+  </style>
+</noscript>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-testimonial]").forEach((quote) => {
+    const excerpt = quote.querySelector<HTMLElement>("[data-excerpt]");
+    const full = quote.querySelector<HTMLElement>("[data-full]");
+    const more = quote.querySelector<HTMLButtonElement>("[data-more]");
+    const less = quote.querySelector<HTMLButtonElement>("[data-less]");
+    if (!excerpt || !full || !more || !less) return;
+
+    more.addEventListener("click", () => {
+      excerpt.hidden = true;
+      full.hidden = false;
+      less.focus();
+    });
+
+    less.addEventListener("click", () => {
+      full.hidden = true;
+      excerpt.hidden = false;
+      more.focus();
+    });
+  });
+</script>
