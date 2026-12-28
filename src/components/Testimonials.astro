@@ -27,36 +27,26 @@ import { testimonials, LINKEDIN_PROFILE_URL } from "../data/testimonials";
         testimonials.map((t, i) => (
           <li>
             <figure class="flex flex-col justify-between gap-8 rounded-3xl bg-paper p-6 text-ink md:p-8">
-              <blockquote class="testimonial-quote text-base leading-relaxed md:text-lg" data-testimonial>
-                <p data-excerpt>
-                  {t.quote}{" "}
-                  <button
-                    type="button"
-                    data-more
-                    aria-expanded="false"
-                    aria-controls={`full-quote-${i}`}
-                    class="quote-toggle"
-                  >more</button>
-                </p>
-                <div id={`full-quote-${i}`} data-full hidden class="space-y-4">
+              <blockquote class="quote text-base leading-relaxed md:text-lg">
+                <input
+                  type="checkbox"
+                  id={`quote-${i}`}
+                  aria-label={`Show the full quote from ${t.name}`}
+                />
+                <div class="text">
                   {t.fullQuote.map((paragraph, n) => (
-                    <p>
+                    <p class={n === 0 ? "first" : "rest"}>
                       {paragraph}
                       {n === t.fullQuote.length - 1 && (
                         <>
                           {" "}
-                          <button
-                            type="button"
-                            data-less
-                            aria-expanded="true"
-                            aria-controls={`full-quote-${i}`}
-                            class="quote-toggle"
-                          >less</button>
+                          <label for={`quote-${i}`} class="less">less</label>
                         </>
                       )}
                     </p>
                   ))}
                 </div>
+                <label for={`quote-${i}`} class="more">… more</label>
               </blockquote>
               <figcaption class="flex items-center gap-5">
                 <Image
@@ -87,56 +77,84 @@ import { testimonials, LINKEDIN_PROFILE_URL } from "../data/testimonials";
 </section>
 
 <style is:global>
-  /* Inline "more" / "less" links at the end of the text */
-  .quote-toggle {
+  /*
+    Expandable quote, CSS only. A hidden checkbox holds the open/closed state.
+    Closed: the first paragraph is clamped to 4 lines and "… more" sits over the end of line 4.
+    Open: everything shows and "less" follows the last word.
+  */
+  .quote {
+    position: relative;
+  }
+
+  .quote input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .quote .first {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+
+  .quote .rest,
+  .quote .less {
+    display: none;
+  }
+
+  .quote .rest {
+    margin-top: 1rem;
+  }
+
+  .quote input:checked ~ .text .first {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+
+  .quote input:checked ~ .text .rest {
+    display: block;
+  }
+
+  .quote input:checked ~ .text .less {
     display: inline;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
+  }
+
+  .quote input:checked ~ .more {
+    display: none;
+  }
+
+  .quote .more {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding-left: 2.5rem;
+    background: linear-gradient(to right, rgb(255 255 255 / 0), var(--color-paper) 2rem);
+  }
+
+  .quote .more,
+  .quote .less {
     font-weight: 500;
     color: var(--color-muted);
     cursor: pointer;
   }
-  .quote-toggle:hover {
+
+  .quote .more:hover,
+  .quote .less:hover {
     color: var(--color-ink);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .quote-toggle:focus-visible {
+
+  .quote input:focus-visible ~ .more,
+  .quote input:focus-visible ~ .text .less {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
     border-radius: 2px;
   }
 </style>
-
-<!-- Without JavaScript the toggles do nothing, so show the full quote instead -->
-<noscript>
-  <style>
-    [data-excerpt] { display: none; }
-    [data-full] { display: block !important; }
-    .quote-toggle { display: none; }
-  </style>
-</noscript>
-
-<script>
-  document.querySelectorAll<HTMLElement>("[data-testimonial]").forEach((quote) => {
-    const excerpt = quote.querySelector<HTMLElement>("[data-excerpt]");
-    const full = quote.querySelector<HTMLElement>("[data-full]");
-    const more = quote.querySelector<HTMLButtonElement>("[data-more]");
-    const less = quote.querySelector<HTMLButtonElement>("[data-less]");
-    if (!excerpt || !full || !more || !less) return;
-
-    more.addEventListener("click", () => {
-      excerpt.hidden = true;
-      full.hidden = false;
-      less.focus();
-    });
-
-    less.addEventListener("click", () => {
-      full.hidden = true;
-      excerpt.hidden = false;
-      more.focus();
-    });
-  });
-</script>
