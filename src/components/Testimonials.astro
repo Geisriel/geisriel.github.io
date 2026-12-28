@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import { Button } from "@ui-library";
-import { testimonials, LINKEDIN_PROFILE_URL } from "../data/testimonials";
+import { testimonials } from "../data/testimonials";
+import { LINKEDIN_URL } from "../data/site";
 ---
 
 <section class="bg-ink text-paper py-16 md:py-24" aria-labelledby="testimonials-heading">
@@ -13,7 +14,7 @@ import { testimonials, LINKEDIN_PROFILE_URL } from "../data/testimonials";
       </h2>
       <div class="md:pb-2">
         <Button
-          href={LINKEDIN_PROFILE_URL}
+          href={LINKEDIN_URL}
           text="See on LinkedIn"
           variant="secondary"
           onDark
