@@ -22,11 +22,10 @@ type Props = {
     | "heading2"
     | "heading3"
     | "heading4"
-    | "heading5"
-    | "heading6"
+    | "label"
     | "body"
-    | "body-small"
-    | "caption";
+    | "caption"
+    | "small";
   class?: string;
 };
 
@@ -37,12 +36,9 @@ const {
 }: Props = Astro.props;
 const Element = as;
 
-const variantClass = variant === "body-small"
-  ? "text-sm leading-5 text-gray-500"
-  : variant;
 ---
 
-<Element class:list={[classAttr, variantClass]}>
+<Element class:list={[classAttr, variant]}>
   <slot />
 </Element>
 

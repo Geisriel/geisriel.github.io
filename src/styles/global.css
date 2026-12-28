@@ -5,11 +5,7 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-text-heading: #111827;
-  --color-text-body: #374151;
-  --color-text-muted: #6b7280;
-
-  /* Redesign palette (black and white). Additive: existing gray-* usage is migrated page by page. */
+  /* Palette (black and white). Text colour comes from the context: text-ink, text-muted, text-paper, text-muted-on-ink. */
   --color-ink: #000000;
   --color-paper: #ffffff;
   --color-muted: #666666; /* secondary text on paper */
@@ -24,7 +20,7 @@
   html {
     font-family: "Albert Sans Variable", system-ui, sans-serif;
     background: #ffffff;
-    color: #0a1011;
+    color: var(--color-ink);
   }
 
   code {
@@ -32,27 +28,30 @@
   }
 }
 
-/* Type scale — edit here, not in Typography.astro
+/* Type scale: the single source of truth for text sizes. Edit here, not in Typography.astro.
    Typography.astro is a thin wrapper that applies these class names.
-   Changing sizes, weights or adding new variants should happen here. */
+   Classes set size, line height and weight only. Colour comes from the context
+   (text-ink, text-paper, text-muted, text-muted-on-ink), so a class works on light and dark.
+
+   Headings:  .heading1 hero, .heading2 section, .heading3 sub-section, .heading4 card or block title
+   Text:      .body 18px reading text, .caption 16px default UI text, .small 14px meta text
+   Label:     .label small bold title above body text
+   Eyebrow:   .small plus Tailwind's `uppercase` */
 @layer components {
-  .heading1 { font-size: 3rem; line-height: 1.1; font-weight: 700; color: var(--color-text-heading); }
-  .heading2 { font-size: 2.25rem; line-height: 1.1; font-weight: 600; color: var(--color-text-heading); }
-  .heading3 { font-size: 1.875rem; line-height: 1.25; font-weight: 500; color: var(--color-text-heading); }
-  .heading4 { font-size: 1.5rem; line-height: 1.35; font-weight: 500; color: var(--color-text-heading); }
-  .heading5 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; color: var(--color-text-heading); }
-  .heading6 { font-size: 1rem; line-height: 1.5; font-weight: 700; color: var(--color-text-heading); }
-  .body { font-size: 1.125rem; line-height: 1.75rem; color: var(--color-text-body); }
-  .caption { font-size: 1rem; line-height: 1.5rem; color: var(--color-text-body); }
-  /* Small uppercase label above a heading. Colour comes from the context (text-muted, text-muted-on-ink). */
-  .eyebrow { font-size: 0.875rem; line-height: 1.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .heading1 { font-size: 3rem; line-height: 1.1; font-weight: 700; }
+  .heading2 { font-size: 2.25rem; line-height: 1.1; font-weight: 600; }
+  .heading3 { font-size: 1.875rem; line-height: 1.25; font-weight: 500; }
+  .heading4 { font-size: 1.5rem; line-height: 1.35; font-weight: 500; }
+  .label { font-size: 1rem; line-height: 1.5; font-weight: 700; }
+  .body { font-size: 1.125rem; line-height: 1.75rem; }
+  .caption { font-size: 1rem; line-height: 1.5rem; }
+  .small { font-size: 0.875rem; line-height: 1.25rem; }
 
   @media (min-width: 768px) {
     .heading1 { font-size: 3.75rem; line-height: 1; }
     .heading2 { font-size: 3rem; line-height: 1; }
     .heading3 { font-size: 2.25rem; line-height: 1.2; }
     .heading4 { font-size: 1.875rem; line-height: 1.3; }
-    .heading5 { font-size: 1.5rem; line-height: 1.35; }
-    .heading6 { font-size: 1.125rem; line-height: 1.5; }
+    .label { font-size: 1.125rem; }
   }
 }
