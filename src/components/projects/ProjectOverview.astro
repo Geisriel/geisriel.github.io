@@ -50,7 +50,7 @@ const Wrapper = comingSoon ? "div" : "a";
                   class="h-7 w-7 shrink-0 object-contain"
                 />
               )}
-              <span class="text-sm font-medium text-gray-500">{company}</span>
+              <span class="small font-medium text-muted">{company}</span>
             </div>
           )}
           <Typography variant="heading4" as="h4" class="mb-6">
@@ -87,7 +87,7 @@ const Wrapper = comingSoon ? "div" : "a";
             />
             {comingSoon && (
               <div class="absolute inset-0 flex items-center justify-center">
-                <span class="rounded-full bg-white/90 px-6 py-3 text-sm md:text-base font-semibold uppercase tracking-widest text-gray-900 shadow-lg">
+                <span class="rounded-full bg-white/90 px-6 py-3 small md:text-base font-semibold uppercase tracking-widest text-gray-900 shadow-lg">
                   Coming soon
                 </span>
               </div>

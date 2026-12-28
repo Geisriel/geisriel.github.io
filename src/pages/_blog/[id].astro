@@ -28,7 +28,7 @@ const { title, publishDate, tags } = post.data;
       class="mx-auto w-full items-center max-w-3xl text-center mt-20 px-6 flex flex-col gap-6"
     >
       <Typography variant="heading1" as="h1">{title}</Typography>
-      <Typography variant="body-small" as="p" class="text-gray-500 uppercase"
+      <Typography variant="small" as="p" class="text-muted uppercase"
         >{publishDate.toString().slice(0, 10)}</Typography
       >
       {
@@ -54,9 +54,9 @@ const { title, publishDate, tags } = post.data;
               />
             </svg>
             <Typography
-              variant="body-small"
+              variant="small"
               as="p"
-              class="text-gray-500 uppercase"
+              class="text-muted uppercase"
             >
               {tags.join(", ")}
             </Typography>

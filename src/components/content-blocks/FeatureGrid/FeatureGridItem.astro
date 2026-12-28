@@ -19,11 +19,11 @@ const { prefix, title, description, size = "default", href, image } = Astro.prop
   <div class={image ? "flex gap-4 items-start" : undefined}>
     {image && <Image class="rounded-lg w-16 h-16 object-cover flex-shrink-0" src={image} alt={title} />}
     <div>
-      {prefix && <p class="text-sm text-gray-400 mb-2">{prefix}</p>}
-      <h3 class="heading6 mb-2">
+      {prefix && <p class="small text-muted mb-2">{prefix}</p>}
+      <h3 class="label mb-2">
         {href ? <a href={href} target="_blank" rel="noopener noreferrer" class="title-link">{title}</a> : title}
       </h3>
-      <p class="text-sm text-gray-500">{description}</p>
+      <p class="small text-muted">{description}</p>
     </div>
   </div>
 ) : (
@@ -33,7 +33,7 @@ const { prefix, title, description, size = "default", href, image } = Astro.prop
         {prefix}
       </Typography>
     )}
-    <Typography variant="heading5" as="h3" class="mb-2">
+    <Typography variant="heading4" as="h3" class="mb-2">
       {href ? <a href={href} target="_blank" rel="noopener noreferrer" class="title-link">{title}</a> : title}
     </Typography>
     <Typography>{description}</Typography>
