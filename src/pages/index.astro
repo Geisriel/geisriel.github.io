@@ -1,9 +1,7 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import { Image } from "astro:assets";
 import ProjectCarousel from "@components/ProjectCarousel.astro";
-import testimonialCaitlin from "../images/testimonialCaitlin.png";
-import testimonialLeo from "../images/testimonialLeo.png";
+import Testimonials from "@components/Testimonials.astro";
 ---
 
 <Layout title="Gabriel Brueckner — Strategic Product Builder">
@@ -17,43 +15,10 @@ import testimonialLeo from "../images/testimonialLeo.png";
       </div>
     </section>
 
-    <ProjectCarousel />
+    <div class="mb-16 md:mb-24">
+      <ProjectCarousel />
+    </div>
 
-    <section class="py-16 md:py-24 mb-16 md:mb-24">
-      <div class="mx-auto max-w-7xl px-6 lg:px-16">
-        <h2 class="heading3 text-gray-400 mb-8 md:mb-16">Testimonials</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-          <figure class="bg-[#F4F1ED] rounded-2xl p-8 md:p-10 flex flex-col justify-between gap-8">
-            <blockquote class="body text-gray-800 italic">
-              <p>Gabriel is an exceptional product talent and someone I was lucky enough to work alongside for nearly three years. His deep end-to-end expertise across Product Strategy and Design gives him the rare ability to take an idea from strategy, user research, and concept development through to launch.</p>
-              <p class="mt-4">He particularly shines when breaking new ground and balancing innovative MVPs with long-term vision and business results. His creative and practical approach transformed how we delivered product at Provenance and makes him one of my favourite people to ideate with.</p>
-            </blockquote>
-            <figcaption class="flex items-center gap-4">
-              <Image src={testimonialCaitlin} alt="Caitlin Jones" class="size-24 rounded-full object-cover flex-shrink-0" />
-              <div>
-                <a href="https://www.linkedin.com/in/caitlin-jones-80b1b83b/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 hover:underline">Caitlin Jones</a>
-                <p class="text-sm text-gray-500">Head of Product, Provenance</p>
-              </div>
-            </figcaption>
-          </figure>
-
-          <figure class="bg-[#F4F1ED] rounded-2xl p-8 md:p-10 flex flex-col justify-between gap-8">
-            <blockquote class="body text-gray-800 italic">
-              <p>Gabriel joined our team at the perfect moment as a product discovery expert. He executed thorough user research, ideation, and concept development, seamlessly taking features from initial ideas all the way through to UI design. Gabriel also collaborated effectively with our frontend engineers during implementation.</p>
-              <p class="mt-4">Additionally, he provided invaluable support in product management responsibilities. He structured product initiatives for our 'Podium' web app and assisted with requirements gathering and documentation. I highly recommend Gabriel for any digital product needs, especially in smaller teams.</p>
-            </blockquote>
-            <figcaption class="flex items-center gap-4">
-              <Image src={testimonialLeo} alt="Leonidas Spiliopoulos" class="size-24 rounded-full object-cover flex-shrink-0" />
-              <div>
-                <a href="https://www.linkedin.com/in/leonidas-spiliopoulos-99a00221/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-900 hover:underline">Leonidas Spiliopoulos</a>
-                <p class="text-sm text-gray-500">Head of Product, Wattstor</p>
-              </div>
-            </figcaption>
-          </figure>
-
-        </div>
-      </div>
-    </section>
+    <Testimonials />
   </main>
 </Layout>

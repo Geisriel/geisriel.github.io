@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import { Button } from "@ui-library";
+import { testimonials, LINKEDIN_PROFILE_URL } from "../data/testimonials";
+---
+
+<section class="bg-ink text-paper py-16 md:py-24" aria-labelledby="testimonials-heading">
+  <div class="mx-auto max-w-7xl px-6 lg:px-16">
+    <p class="text-lg uppercase tracking-wide md:text-xl">Testimonials</p>
+    <div class="mt-2 mb-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:gap-8">
+      <h2 id="testimonials-heading" class="text-4xl font-light leading-tight md:text-6xl">
+        Who I’ve worked with
+      </h2>
+      <div class="md:pb-2">
+        <Button
+          href={LINKEDIN_PROFILE_URL}
+          text="See on LinkedIn"
+          variant="secondary"
+          tone="dark"
+          target="_blank"
+        />
+      </div>
+    </div>
+
+    <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        testimonials.map((t) => (
+          <li>
+            <figure class="flex h-full flex-col justify-between gap-8 rounded-3xl bg-paper p-6 text-ink md:p-8">
+              <blockquote>
+                <p class="text-base leading-relaxed md:text-lg">{t.quote}</p>
+              </blockquote>
+              <figcaption class="flex items-center gap-5">
+                <Image
+                  src={t.photo}
+                  alt=""
+                  width={192}
+                  height={192}
+                  class="size-24 shrink-0 rounded-full object-cover"
+                />
+                <div>
+                  <a
+                    href={t.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-lg font-semibold hover:underline"
+                  >
+                    {t.name}
+                  </a>
+                  <p class="text-muted">{t.role}</p>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

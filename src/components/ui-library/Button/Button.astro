@@ -6,15 +6,17 @@ type Props = {
   variant?: "primary" | "secondary" | "tertiary";
   target?: string;
   umamiEvent?: string;
+  /** "dark" is for buttons placed on a black background */
+  tone?: "light" | "dark";
 };
 
-const { href, text, className = "", variant = "secondary", target, umamiEvent } = Astro.props;
+const { href, text, className = "", variant = "secondary", target, umamiEvent, tone = "light" } = Astro.props;
 ---
 
 <a
   class={`button ${
     variant === "primary" ? "button-primary" : variant === "tertiary" ? "button-tertiary" : "button-secondary"
-  } ${className}`}
+  } ${tone === "dark" ? "on-dark" : ""} ${className}`}
   href={href}
   target={target}
   data-umami-event={umamiEvent}
@@ -179,6 +181,43 @@ const { href, text, className = "", variant = "secondary", target, umamiEvent } 
   }
   .button-tertiary .circle {
     display: none;
+  }
+
+  /***************************************
+   * On a black background (tone="dark")
+   ***************************************/
+  .on-dark.button-primary {
+    color: #111827;
+    background-color: #fff;
+  }
+  .on-dark.button-secondary .circle {
+    background: #fff;
+  }
+  .on-dark.button-secondary .icon.arrow,
+  .on-dark.button-secondary .icon.arrow::before {
+    background: #111827;
+    border-color: #111827;
+  }
+  .on-dark.button-secondary .icon.arrow::before {
+    background: transparent;
+  }
+  .on-dark.button-secondary .button-text {
+    color: #fff;
+  }
+  .on-dark.button-secondary:hover .button-text {
+    color: #111827;
+  }
+  .on-dark.button-tertiary {
+    color: #fff;
+    border-color: #fff;
+  }
+  .on-dark.button-tertiary:hover {
+    background-color: #fff;
+    color: #111827;
+  }
+  .on-dark:focus-visible,
+  .on-dark:focus-within {
+    outline-color: #fff;
   }
 
   /***************************************
