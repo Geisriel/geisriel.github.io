@@ -55,4 +55,14 @@
   .body { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
   .body-s { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
   .body-xs { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+
+  /* Tinted backdrop for images that sit inside a frame. The colour comes from --brand,
+     set once on the project page from the frontmatter brandColor (falls back to grey). */
+  .image-tint {
+    background: radial-gradient(
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--brand, #6b7280) 8%, white),
+      color-mix(in srgb, var(--brand, #6b7280) 22%, white)
+    );
+  }
 }

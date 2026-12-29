@@ -76,5 +76,12 @@ The reference page is at `src/content/projects/_content-blocks.mdx` (underscore-
 - `Testimonial` — single quote block
 - `ProjectMeta` — project summary footer bar, props: `role`, `scope`, `collaborators`, `status`. Use at the bottom of every project page.
 
+## New project page layout (redesign, tried on Zest)
+Used when a project has `projectName` in its frontmatter; other projects keep the old header and blocks until migrated.
+- Frontmatter (all optional): `projectName` (H1 and home card text), `role`, `responsibilities` (list), `status`, `slides` (carousel images with `alt` and `fit: cover|contain`), `brandColor` (hex, tints the frames behind images). `title` is the second line, `subtitle` the lead, `description` the intro.
+- Page template renders `ProjectHeader`, the shared `Carousel` (also used by the home page), and `ProjectLead` (facts, lead, intro). Everything after that is MDX body.
+- In `src/components/projects/`: `ProjectSummary` (Challenge/Approach/Outcome text as props, each heading links to `#challenge` etc.), `ProjectSection` (`id` + `heading`, the anchor target), `ProjectBlock` (title left, text right, optional image below on the `.image-tint` frame).
+- `ProjectMeta` now takes optional props and labels the second item "Responsibilities" (prop `responsibilities`).
+
 ## Potential future components
 - `IconCard` / `IconCardGrid` — icon + heading + body cards, currently exist as raw inline divs in `src/pages/about.astro` (the 5-step process section). Could be extracted into a reusable content block for use in project MDXs — useful for tools used, process breakdowns, or feature highlights. Would complement `FeatureGrid` by adding a visual icon layer.

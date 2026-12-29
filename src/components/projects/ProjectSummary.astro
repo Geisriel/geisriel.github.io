@@ -11,10 +11,11 @@ interface Props {
 }
 
 const { challenge, approach, outcome, className = "" } = Astro.props;
+// Each heading links to the section with the same id (ProjectSection id="challenge" etc.)
 const items = [
-  { heading: "Challenge", text: challenge },
-  { heading: "Approach", text: approach },
-  { heading: "Outcome", text: outcome },
+  { id: "challenge", heading: "Challenge", text: challenge },
+  { id: "approach", heading: "Approach", text: approach },
+  { id: "outcome", heading: "Outcome", text: outcome },
 ];
 ---
 
@@ -23,7 +24,11 @@ const items = [
     {
       items.map((item) => (
         <div>
-          <h2 class="heading-4">{item.heading}</h2>
+          <h2 class="heading-4">
+            <a href={`#${item.id}`} class="underline-offset-4 hover:underline focus-visible:underline">
+              {item.heading} <span aria-hidden="true">↓</span>
+            </a>
+          </h2>
           <p class="body mt-3 text-muted">{item.text}</p>
         </div>
       ))

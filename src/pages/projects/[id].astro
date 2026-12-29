@@ -47,14 +47,14 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
 ---
 
 <Layout title={pageTitle}>
-  <main id="main-content" class="flex flex-col">
+  <main id="main-content" class="flex flex-col" style={brandColor ? `--brand: ${brandColor}` : undefined}>
 
     <!-- New project layout: header, image carousel, lead and facts -->
     {isNewLayout && (
       <>
         <ProjectHeader projectName={projectName!} title={title} company={company} companyLogo={companyLogo} />
         {slides && slides.length > 0 && (
-          <div class="mt-10 mb-8 md:mt-14 md:mb-12" style={brandColor ? `--brand: ${brandColor}` : undefined}>
+          <div class="mt-10 mb-8 md:mt-14 md:mb-12">
             <Carousel
               label="Project images"
               itemLabel="image"
@@ -67,7 +67,7 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
                   <div
                     class:list={[
                       "aspect-[4/3] overflow-hidden rounded-xl md:aspect-[84/52]",
-                      slide.fit === "contain" ? "slide-tint p-4 md:p-8" : "",
+                      slide.fit === "contain" ? "image-tint p-4 md:p-8" : "",
                     ]}
                   >
                     <Image
@@ -133,14 +133,3 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
   </main>
 </Layout>
 
-<style>
-  /* Tint behind contained slides: one project colour (frontmatter brandColor), softened with white,
-     with a faint lighter centre for depth. No per-project CSS needed. */
-  .slide-tint {
-    background: radial-gradient(
-      ellipse at 50% 35%,
-      color-mix(in srgb, var(--brand, #6b7280) 8%, white),
-      color-mix(in srgb, var(--brand, #6b7280) 22%, white)
-    );
-  }
-</style>
