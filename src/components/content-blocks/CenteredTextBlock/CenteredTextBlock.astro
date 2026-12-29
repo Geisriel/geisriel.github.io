@@ -11,10 +11,10 @@ const { heading, subHeading, className } = Astro.props;
 ---
 
 <div class:list={["mx-auto max-w-3xl px-6 lg:px-16 md:text-center", className]}>
-  <Typography variant="small" as="p" class="text-muted mb-4">
+  <Typography variant="body-s" as="p" class="text-muted mb-4">
     {subHeading}
   </Typography>
-  <Typography variant="heading2" as="h2" class="mb-8">
+  <Typography variant="heading-2" as="h2" class="mb-8">
     {heading}
   </Typography>
   <slot/>

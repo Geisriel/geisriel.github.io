@@ -100,9 +100,9 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
     <!-- Header: centered (default) -->
     {!isNewLayout && headerLayout === "centered" && (
       <div class="mx-auto w-full items-center max-w-3xl text-center mt-20 px-6 mb-16 md:mb-32">
-        <Typography class="mb-4" variant="heading1" as="h1">{title}</Typography>
+        <Typography class="mb-4" variant="heading-1" as="h1">{title}</Typography>
         {subtitle && (
-          <Typography variant="heading3" as="p" class="mb-4 text-gray-500">{subtitle}</Typography>
+          <Typography variant="heading-3" as="p" class="mb-4 text-gray-500">{subtitle}</Typography>
         )}
         <Typography variant="body" as="p">{description}</Typography>
       </div>
@@ -117,9 +117,9 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
               <Image class="rounded-xl w-full" src={featureImageLarge} alt={title} />
             </div>
             <div class="md:col-span-6 md:col-start-7">
-              <Typography variant="heading1" as="h1" class="mb-4">{title}</Typography>
+              <Typography variant="heading-1" as="h1" class="mb-4">{title}</Typography>
               {subtitle && (
-                <Typography variant="heading3" as="p" class="mb-6 text-gray-500">{subtitle}</Typography>
+                <Typography variant="heading-3" as="p" class="mb-6 text-gray-500">{subtitle}</Typography>
               )}
               <Typography variant="body" as="p">{description}</Typography>
             </div>

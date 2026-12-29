@@ -15,7 +15,7 @@ The **Typography** component is a flexible way to ensure consistent styling for 
 | Prop     | Type                                                                                                                                               | Default | Description                                                                                     |
 |----------|----------------------------------------------------------------------------------------------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------|
 | **as**   | `"p" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "span" \| "div" \| "caption"`                                                               | `"p"`   | Specifies which HTML tag to render.                                                             |
-| **variant** | `"heading1" \| "heading2" \| "heading3" \| "heading4" \| "label" \| "body" \| "caption" \| "small"` | `"body"` | Applies the corresponding typography style (font size, weight, line-height, etc.).              |
+| **variant** | `"heading-1" \| "heading-2" \| "heading-3" \| "heading-4" \| "body" \| "body-s" \| "body-xs"` | `"body"` | Applies the corresponding typography style (font size, weight, line-height, etc.).              |
 | **class** | `string`                                                                                                                                         | `""`    | Any additional classes to apply to the rendered HTML element.                                  |
 
 ### Examples
@@ -25,8 +25,8 @@ The **Typography** component is a flexible way to ensure consistent styling for 
   <Typography as="h2" variant="heading2">2Click me</Typography>
   <Typography as="h3" variant="heading3">3Click me</Typography>
   <Typography as="h3" variant="body">body as h3</Typography>
-  <Typography as="caption" variant="caption">caption</Typography>
-  <Typography as="h4" variant="caption">caption as h4</Typography>
+  <Typography as="p" variant="body-s">caption</Typography>
+  <Typography as="h4" variant="body-s">caption as h4</Typography>
 </div>
 
 #### Basic Usage
@@ -47,6 +47,6 @@ import Typography from './Typography.astro';
 </Typography>
 
 <!-- Caption example -->
-<Typography as="span" variant="caption">
+<Typography as="span" variant="body-s">
   This is a caption displayed as a span.
 </Typography>

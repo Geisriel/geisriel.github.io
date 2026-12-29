@@ -7,9 +7,9 @@ import { LINKEDIN_URL } from "../data/site";
 
 <section class="bg-ink text-paper py-16 md:py-24" aria-labelledby="testimonials-heading">
   <div class="mx-auto max-w-7xl px-6 lg:px-16">
-    <p class="small text-muted-on-ink">Testimonials</p>
+    <p class="body-s text-muted-on-ink">Testimonials</p>
     <div class="mt-2 mb-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:gap-8">
-      <h2 id="testimonials-heading" class="heading2 text-paper">
+      <h2 id="testimonials-heading" class="heading-2 text-paper">
         Who I’ve worked with
       </h2>
       <div class="md:pb-2">
@@ -28,7 +28,7 @@ import { LINKEDIN_URL } from "../data/site";
         testimonials.map((t, i) => (
           <li>
             <figure class="flex flex-col justify-between gap-8 rounded-3xl bg-paper p-6 text-ink md:p-8">
-              <blockquote class="quote caption">
+              <blockquote class="quote body">
                 <input
                   type="checkbox"
                   id={`quote-${i}`}
@@ -62,11 +62,11 @@ import { LINKEDIN_URL } from "../data/site";
                     href={t.profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="caption font-semibold hover:underline"
+                    class="body font-semibold hover:underline"
                   >
                     {t.name}
                   </a>
-                  <p class="caption text-muted">{t.role}</p>
+                  <p class="body text-muted">{t.role}</p>
                 </div>
                 <Image
                   src={t.companyLogo}

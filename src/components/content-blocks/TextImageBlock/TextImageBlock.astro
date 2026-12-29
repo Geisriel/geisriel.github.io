@@ -50,7 +50,7 @@ const textClass = imageSize === "large"
       imagePosition === "left" ? (
         <div class={imageLeftClass}>
           <Image class="rounded-xl w-full" src={image} alt={imageAlt} />
-          {imageCaption && <p class="small text-muted mt-3">{imageCaption}</p>}
+          {imageCaption && <p class="body-s text-muted mt-3">{imageCaption}</p>}
         </div>
       ) : null
     }
@@ -58,14 +58,14 @@ const textClass = imageSize === "large"
     <div class={textClass}>
       {subHeading && (
         <Typography
-          variant="small"
+          variant="body-s"
           as="p"
           class="text-muted mb-4"
         >
           {subHeading}
         </Typography>
       )}
-      <Typography variant="heading2" as="h2" class="mb-8">
+      <Typography variant="heading-2" as="h2" class="mb-8">
         {heading}
       </Typography>
       <slot/>
@@ -75,7 +75,7 @@ const textClass = imageSize === "large"
       imagePosition === "right" ? (
         <div class={imageRightClass}>
           <Image class="rounded-xl w-full" src={image} alt={imageAlt} />
-          {imageCaption && <p class="small text-muted mt-3">{imageCaption}</p>}
+          {imageCaption && <p class="body-s text-muted mt-3">{imageCaption}</p>}
         </div>
       ) : null
     }

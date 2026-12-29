@@ -25,7 +25,7 @@
 
   /* Avoid single-word last lines: balance short headings, tidy the end of paragraphs.
      Browsers that do not support these simply wrap as before. */
-  h1, h2, h3, h4, h5, h6, .heading1, .heading2, .heading3, .heading4 {
+  h1, h2, h3, h4, h5, h6, .heading-1, .heading-2, .heading-3, .heading-4 {
     text-wrap: balance;
   }
 
@@ -42,27 +42,17 @@
    Typography.astro is a thin wrapper that applies these class names.
    Classes set size, line height and weight only. Colour comes from the context
    (text-ink, text-paper, text-muted, text-muted-on-ink), so a class works on light and dark.
+   One size per class on every screen size (no breakpoints).
 
-   Headings:  .heading1 hero, .heading2 section, .heading3 sub-section, .heading4 card or block title
-   Text:      .body 18px reading text, .caption 16px default UI text, .small 14px meta text, .xsmall 12px tags and pills
-   Label:     .label small bold title above body text
-   Eyebrow:   .small plus a muted colour. No all caps anywhere. */
+   Headings:  .heading-1 48px hero, .heading-2 36px section, .heading-3 28px sub-section, .heading-4 20px block title and lead
+   Text:      .body 16px, .body-s 14px meta text and eyebrows, .body-xs 12px tags and pills
+   Emphasis:  add Tailwind's font-medium to .body for a small bold-ish label */
 @layer components {
-  .heading1 { font-size: 3rem; line-height: 1.1; font-weight: 500; }
-  .heading2 { font-size: 2.25rem; line-height: 1.1; font-weight: 500; }
-  .heading3 { font-size: 1.875rem; line-height: 1.25; font-weight: 500; }
-  .heading4 { font-size: 1.5rem; line-height: 1.35; font-weight: 500; }
-  .label { font-size: 1rem; line-height: 1.5; font-weight: 500; }
-  .body { font-size: 1.125rem; line-height: 1.75rem; font-weight: 400; }
-  .caption { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
-  .small { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
-  .xsmall { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
-
-  @media (min-width: 1800px) {
-    .heading1 { font-size: 3.75rem; line-height: 1; }
-    .heading2 { font-size: 3rem; line-height: 1; }
-    .heading3 { font-size: 2.25rem; line-height: 1.2; }
-    .heading4 { font-size: 1.875rem; line-height: 1.3; }
-    .label { font-size: 1.125rem; }
-  }
+  .heading-1 { font-size: 3rem; line-height: 1.1; font-weight: 500; }
+  .heading-2 { font-size: 2.25rem; line-height: 1.15; font-weight: 500; }
+  .heading-3 { font-size: 1.75rem; line-height: 1.25; font-weight: 500; }
+  .heading-4 { font-size: 1.25rem; line-height: 1.35; font-weight: 500; }
+  .body { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+  .body-s { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+  .body-xs { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
 }

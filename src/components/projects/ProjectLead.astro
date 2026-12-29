@@ -14,7 +14,7 @@ const { lead, intro, role, responsibilities, status } = Astro.props;
   <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
     <!-- Reading order: lead and intro first, facts after. On desktop the facts sit on the left. -->
     <div class="order-1 md:order-2 md:col-span-8">
-      <p class="heading4">{lead}</p>
+      <p class="heading-4">{lead}</p>
       <p class="body mt-6 max-w-2xl text-muted">{intro}</p>
     </div>
 
@@ -22,16 +22,16 @@ const { lead, intro, role, responsibilities, status } = Astro.props;
       {
         role && (
           <div>
-            <dt class="heading4">Role</dt>
-            <dd class="caption mt-1 text-muted">{role}</dd>
+            <dt class="heading-4">Role</dt>
+            <dd class="body mt-1 text-muted">{role}</dd>
           </div>
         )
       }
       {
         responsibilities && responsibilities.length > 0 && (
           <div>
-            <dt class="heading4">Responsibilities</dt>
-            <dd class="caption mt-1 text-muted">
+            <dt class="heading-4">Responsibilities</dt>
+            <dd class="body mt-1 text-muted">
               <ul>
                 {responsibilities.map((item) => (
                   <li>{item}</li>
@@ -44,8 +44,8 @@ const { lead, intro, role, responsibilities, status } = Astro.props;
       {
         status && (
           <div class="col-span-2 md:col-span-1">
-            <dt class="heading4">Status</dt>
-            <dd class="caption mt-1 text-muted">{status}</dd>
+            <dt class="heading-4">Status</dt>
+            <dd class="body mt-1 text-muted">{status}</dd>
           </div>
         )
       }

@@ -18,7 +18,7 @@ const { heading, subHeading, text, className } = Astro.props;
       {
         subHeading && (
           <Typography
-            variant="small"
+            variant="body-s"
             as="p"
             class="text-muted mb-4"
           >
@@ -26,7 +26,7 @@ const { heading, subHeading, text, className } = Astro.props;
           </Typography>
         )
       }
-      <Typography variant="heading2" as="h2" class="mb-6">
+      <Typography variant="heading-2" as="h2" class="mb-6">
         {heading}
       </Typography>
       <Typography variant="body" as="p">
