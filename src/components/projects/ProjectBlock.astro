@@ -18,9 +18,9 @@ const { heading, image, imageAlt = "", imageCaption } = Astro.props;
 ---
 
 <div class="mx-auto w-full max-w-7xl px-6 lg:px-16">
-  <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-x-8">
+  <div class="project-grid gap-y-6">
     <h3 class="heading-3">{heading}</h3>
-    <div class="flex max-w-[41rem] flex-col gap-4 text-muted md:col-span-2">
+    <div class="project-grid-main flex max-w-[41rem] flex-col gap-4 text-muted">
       <slot />
     </div>
   </div>

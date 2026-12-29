@@ -9,6 +9,7 @@ description: "Seven times more food is wasted in factories than in supermarkets,
 featured: true
 featureImageSmall: "./images/zest-wastemap/featureImageSmall.png"
 featureImageLarge: "./images/zest-wastemap/featureImageLarge.png"
+featureImageAlt: "A person in a factory holding a laptop that shows the Zest dashboard with waste charts"
 headerLayout: "imageLeft"
 projectName: "Factory Wastemap"
 brandColor: "#1f9d6b"
@@ -20,9 +21,6 @@ responsibilities:
   - "Pilot support"
 status: "In active pilot and rollout with manufacturing customers"
 slides:
-  - image: "./images/zest-wastemap/featureImageLarge.png"
-    alt: "A person in a factory holding a laptop that shows the Zest dashboard with waste charts"
-    fit: "cover"
   - image: "./images/zest-wastemap/wastemapUI1.png"
     alt: "The Zest Wastemap in phase view, listing preparation, production and finishing with weights, costs and losses"
     fit: "contain"
@@ -55,7 +53,7 @@ import wastemapUI1 from "@content/projects/images/zest-wastemap/wastemapUI1.png"
     outcome="The waste map now gives manufacturers a shared, clear picture of their biggest waste hotspots and opportunities, becoming the natural starting point for reduction, redistribution, and wider optimisation work."
   />
 
-  <ProjectSection id="challenge" heading="Challenge">
+  <ProjectSection name="challenge">
     <ProjectBlock
       heading="Why waste in factories is so hard to see and deal with"
       image={breadFactoryIllustration}
@@ -73,7 +71,7 @@ import wastemapUI1 from "@content/projects/images/zest-wastemap/wastemapUI1.png"
     </ProjectBlock>
   </ProjectSection>
 
-  <ProjectSection id="approach" heading="Approach">
+  <ProjectSection name="approach">
     <ProjectBlock
       heading="Designing a standardised, scalable product for wildly different factories"
       image={wasteMapSchema}
@@ -92,7 +90,7 @@ import wastemapUI1 from "@content/projects/images/zest-wastemap/wastemapUI1.png"
     </ProjectBlock>
   </ProjectSection>
 
-  <ProjectSection id="outcome" heading="Outcome">
+  <ProjectSection name="outcome">
     <ProjectBlock
       heading="Turning complex factory data into a clear, modular map of where waste happens"
       image={uiComponentExamples}

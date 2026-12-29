@@ -65,4 +65,23 @@
       color-mix(in srgb, var(--brand, #6b7280) 22%, white)
     );
   }
+
+  /* The one column layout of a project page: 3 equal columns from md up, one column below.
+     Used by ProjectLead, ProjectSummary and ProjectBlock so they always line up.
+     .project-grid-main is the wide cell (columns 2 and 3). Change the proportions here only. */
+  .project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 768px) {
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+
+    .project-grid-main {
+      grid-column: span 2 / span 2;
+    }
+  }
 }

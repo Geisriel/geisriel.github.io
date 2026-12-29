@@ -1,22 +1,30 @@
 ---
 /*
-  A titled section of a project page (Challenge, Approach, Outcome).
-  `id` is the anchor the summary links to, e.g. id="challenge" -> #challenge.
+  A titled section of a project page. `name` must be one of the sections in
+  data/project-sections.ts (challenge, approach, outcome): it sets the heading and the
+  anchor id that ProjectSummary links to. An unknown name fails the build.
   Blocks inside bring their own page container, like the other content blocks.
 */
+import { PROJECT_SECTIONS } from "../../data/project-sections";
+
 interface Props {
-  id: string;
-  heading: string;
+  name: string;
   className?: string;
 }
 
-const { id, heading, className = "" } = Astro.props;
+const { name, className = "" } = Astro.props;
+const section = PROJECT_SECTIONS.find((s) => s.id === name);
+if (!section) {
+  throw new Error(
+    `ProjectSection: unknown name "${name}". Use one of: ${PROJECT_SECTIONS.map((s) => s.id).join(", ")}`,
+  );
+}
 ---
 
-<section id={id} aria-labelledby={`${id}-heading`} class:list={["scroll-mt-8 mb-16 md:mb-32", className]}>
+<section id={section.id} aria-labelledby={`${section.id}-heading`} class:list={["scroll-mt-8 mb-16 md:mb-32", className]}>
   <div class="mx-auto w-full max-w-7xl px-6 lg:px-16">
     <div class="border-t border-gray-200 pt-8 md:pt-12">
-      <h2 id={`${id}-heading`} class="heading-2 mb-10 md:mb-16">{heading}</h2>
+      <h2 id={`${section.id}-heading`} class="heading-2 mb-10 md:mb-16">{section.label}</h2>
     </div>
   </div>
   <div class="flex flex-col gap-16 md:gap-24">

@@ -11,9 +11,9 @@ const { lead, intro, role, responsibilities, status } = Astro.props;
 ---
 
 <div class="mx-auto w-full max-w-7xl px-6 lg:px-16">
-  <div class="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
+  <div class="project-grid gap-y-12 md:gap-y-8">
     <!-- Reading order: lead and intro first, facts after. On desktop the facts sit on the left. -->
-    <div class="order-1 md:order-2 md:col-span-2">
+    <div class="project-grid-main order-1 md:order-2">
       <p class="heading-4">{lead}</p>
       <p class="body mt-6 max-w-2xl text-muted">{intro}</p>
     </div>

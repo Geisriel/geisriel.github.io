@@ -32,6 +32,8 @@ const projectCollection = defineCollection({
       featured: z.boolean(),
       featureImageSmall: image(),
       featureImageLarge: image(),
+      // Alt text for featureImageLarge; it is also the first image of the project page carousel
+      featureImageAlt: z.string().optional(),
       detailImageHero: image().optional(),
       detailImageOverlay: image().optional(),
       headerLayout: z.enum(["centered", "imageLeft"]).optional().default("centered"),

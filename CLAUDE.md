@@ -78,9 +78,9 @@ The reference page is at `src/content/projects/_content-blocks.mdx` (underscore-
 
 ## New project page layout (redesign, tried on Zest)
 Used when a project has `projectName` in its frontmatter; other projects keep the old header and blocks until migrated.
-- Frontmatter (all optional): `projectName` (H1 and home card text), `role`, `responsibilities` (list), `status`, `slides` (carousel images with `alt` and `fit: cover|contain`), `brandColor` (hex, tints the frames behind images). `title` is the second line, `subtitle` the lead, `description` the intro.
+- Frontmatter (all optional): `projectName` (H1 and home card text), `role`, `responsibilities` (list), `status`, `featureImageAlt` (alt text of the feature image, which is also the first carousel image) and `slides` (extra carousel images with `alt` and `fit: cover|contain`), `brandColor` (hex, tints the frames behind images). `title` is the second line, `subtitle` the lead, `description` the intro.
 - Page template renders `ProjectHeader`, the shared `Carousel` (also used by the home page), and `ProjectLead` (facts, lead, intro). Everything after that is MDX body.
-- In `src/components/projects/`: `ProjectSummary` (Challenge/Approach/Outcome text as props, each heading links to `#challenge` etc.), `ProjectSection` (`id` + `heading`, the anchor target), `ProjectBlock` (title left, text right, optional image below on the `.image-tint` frame).
+- In `src/components/projects/`: `ProjectSummary` (Challenge/Approach/Outcome text as props, each heading links to `#challenge` etc.), `ProjectSection` (`name="challenge|approach|outcome"`, from `src/data/project-sections.ts`; sets heading and anchor id, unknown names fail the build), `ProjectBlock` (title left, text right, optional image below on the `.image-tint` frame). Lead, Summary and Block share one column layout: `.project-grid` / `.project-grid-main` in `global.css` (3 equal columns, text across 2); change proportions there only.
 - `ProjectMeta` now takes optional props and labels the second item "Responsibilities" (prop `responsibilities`).
 
 ## Potential future components

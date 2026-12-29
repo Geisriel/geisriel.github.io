@@ -39,10 +39,18 @@ const {
   responsibilities,
   status,
   slides,
+  featureImageAlt,
 } = project.data;
 
 // New project layout is used when the project has a projectName
 const isNewLayout = Boolean(projectName);
+// Carousel: the feature image first (same image as the home card), then any extra slides
+const allSlides = isNewLayout
+  ? [
+      { image: featureImageLarge, alt: featureImageAlt ?? projectName ?? title, fit: "cover" as const },
+      ...(slides ?? []),
+    ]
+  : [];
 const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (projectName ?? title);
 ---
 
@@ -53,16 +61,16 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
     {isNewLayout && (
       <>
         <ProjectHeader projectName={projectName!} title={title} company={company} companyLogo={companyLogo} />
-        {slides && slides.length > 0 && (
+        {allSlides.length > 0 && (
           <div class="mt-10 mb-8 md:mt-14 md:mb-12">
             <Carousel
               label="Project images"
               itemLabel="image"
               size="wide"
               desktopArrows
-              dotLabels={slides.map((slide) => slide.alt)}
+              dotLabels={allSlides.map((slide) => slide.alt)}
             >
-              {slides.map((slide) => (
+              {allSlides.map((slide) => (
                 <li class="carousel-card shrink-0 snap-start">
                   <div
                     class:list={[

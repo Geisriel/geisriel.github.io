@@ -1,4 +1,5 @@
 ---
+import { PROJECT_SECTIONS } from "../../data/project-sections";
 /*
   Challenge, Approach and Outcome at the top of a project page.
   Pass the text as props from the MDX so it stays next to the rest of the project copy.
@@ -11,16 +12,17 @@ interface Props {
 }
 
 const { challenge, approach, outcome, className = "" } = Astro.props;
-// Each heading links to the section with the same id (ProjectSection id="challenge" etc.)
-const items = [
-  { id: "challenge", heading: "Challenge", text: challenge },
-  { id: "approach", heading: "Approach", text: approach },
-  { id: "outcome", heading: "Outcome", text: outcome },
-];
+// Each heading links to the ProjectSection with the same id (see data/project-sections.ts)
+const texts = { challenge, approach, outcome };
+const items = PROJECT_SECTIONS.map((section) => ({
+  id: section.id,
+  heading: section.label,
+  text: texts[section.id],
+}));
 ---
 
 <section aria-label="Summary" class:list={["mx-auto w-full max-w-7xl px-6 lg:px-16", className]}>
-  <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-t border-ink pt-8 md:grid-cols-3">
+  <div class="project-grid gap-y-10 border-t border-ink pt-8">
     {
       items.map((item) => (
         <div>
