@@ -14,6 +14,8 @@ const projectCollection = defineCollection({
       // New case study layout: when `projectName` is set the page uses it.
       // projectName = short name (H1 and home card), title = second line, subtitle = lead, description = intro.
       projectName: z.string().optional(),
+      // Brand colour (hex). Tints the background behind contained slides.
+      brandColor: z.string().optional(),
       role: z.string().optional(),
       responsibilities: z.array(z.string()).optional(),
       status: z.string().optional(),

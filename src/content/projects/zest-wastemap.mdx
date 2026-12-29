@@ -11,6 +11,7 @@ featureImageSmall: "./images/zest-wastemap/featureImageSmall.png"
 featureImageLarge: "./images/zest-wastemap/featureImageLarge.png"
 headerLayout: "imageLeft"
 projectName: "Factory Wastemap"
+brandColor: "#1f9d6b"
 role: "Strategic Product Designer"
 responsibilities:
   - "Product definition"
@@ -39,7 +40,7 @@ import FeatureGrid from "@content-blocks/FeatureGrid/FeatureGrid.astro";
 import FeatureGridItem from "@content-blocks/FeatureGrid/FeatureGridItem.astro";
 import Section from "@content-blocks/Section/Section.astro";
 import ProjectMeta from "@content-blocks/ProjectMeta/ProjectMeta.astro";
-import CaseSummary from "@components/case-study/CaseSummary.astro";
+import ProjectSummary from "@components/projects/ProjectSummary.astro";
 import ScrollScalingImage from "@components/ScrollScalingImage.astro";
 
 import breadFactoryIllustration from "@content/projects/images/zest-wastemap/breadFactoryIllustration.png";
@@ -52,7 +53,7 @@ import wastemapUI2 from "@content/projects/images/zest-wastemap/wastemapUI2.png"
 
 <div class="not-prose">
 
-  <CaseSummary
+  <ProjectSummary
     className="mb-16 md:mb-32"
     challenge="Food manufacturers are under pressure to cut waste and emissions, but often lack a clear view of where in production food is turning into waste and why. That makes it difficult to avoid losses early, and means they carry unnecessary cost, carbon and compliance risk."
     approach="The waste map brings together data from across the factory into a stage‑by‑stage view of how food moves through production, where it is lost, and where it ends up."
