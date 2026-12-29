@@ -40,6 +40,7 @@ const {
   status,
   slides,
   featureImageAlt,
+  slug,
 } = project.data;
 
 // New project layout is used when the project has a projectName
@@ -70,7 +71,7 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
               desktopArrows
               dotLabels={allSlides.map((slide) => slide.alt)}
             >
-              {allSlides.map((slide) => (
+              {allSlides.map((slide, i) => (
                 <li class="carousel-card shrink-0 snap-start">
                   <div
                     class:list={[
@@ -83,7 +84,11 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
                       alt={slide.alt}
                       widths={[640, 960, 1280, 1680]}
                       sizes="(min-width: 768px) min(70vw, 840px), 85vw"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchpriority={i === 0 ? "high" : "auto"}
+                      style={i === 0 ? `view-transition-name: project-${slug}` : undefined}
                       class:list={[
+                        i === 0 && "project-image",
                         "size-full",
                         slide.fit === "contain" ? "object-contain" : "object-cover",
                       ]}
@@ -122,7 +127,7 @@ const pageTitle = isNewLayout && company ? `${projectName} · ${company}` : (pro
         <div class="mx-auto max-w-7xl px-6 lg:px-16 pt-20 pb-16 md:pb-24">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-5">
-              <Image class="rounded-xl w-full" src={featureImageLarge} alt={title} />
+              <Image class="project-image rounded-xl w-full" src={featureImageLarge} alt={title} loading="eager" style={`view-transition-name: project-${slug}`} />
             </div>
             <div class="md:col-span-6 md:col-start-7">
               <Typography variant="heading-1" as="h1" class="mb-4">{title}</Typography>

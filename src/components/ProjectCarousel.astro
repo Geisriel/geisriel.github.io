@@ -28,9 +28,10 @@ const projects: Project[] = (
               <Image
                 src={featureImageLarge}
                 alt=""
+                style={`view-transition-name: project-${slug}`}
                 widths={[640, 960, 1280]}
                 sizes="(min-width: 768px) min(42vw, 768px), 82vw"
-                class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                class="project-image absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
               />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 pb-5 pt-24 text-white md:px-8 md:pb-8">
                 <div class="mb-3 flex items-center gap-3">
