@@ -22,16 +22,16 @@ const { lead, intro, role, responsibilities, status } = Astro.props;
       {
         role && (
           <div>
-            <dt class="heading-4">Role</dt>
-            <dd class="body mt-1 text-muted">{role}</dd>
+            <dt class="body font-medium">Role</dt>
+            <dd class="body-s mt-1 text-muted">{role}</dd>
           </div>
         )
       }
       {
         responsibilities && responsibilities.length > 0 && (
           <div>
-            <dt class="heading-4">Responsibilities</dt>
-            <dd class="body mt-1 text-muted">
+            <dt class="body font-medium">Responsibilities</dt>
+            <dd class="body-s mt-1 text-muted">
               <ul>
                 {responsibilities.map((item) => (
                   <li>{item}</li>
@@ -44,8 +44,8 @@ const { lead, intro, role, responsibilities, status } = Astro.props;
       {
         status && (
           <div class="col-span-2 md:col-span-1">
-            <dt class="heading-4">Status</dt>
-            <dd class="body mt-1 text-muted">{status}</dd>
+            <dt class="body font-medium">Status</dt>
+            <dd class="body-s mt-1 text-muted">{status}</dd>
           </div>
         )
       }
