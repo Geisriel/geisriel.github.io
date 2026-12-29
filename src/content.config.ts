@@ -11,6 +11,21 @@ const projectCollection = defineCollection({
       title: z.string(),
       slug: z.string(),
       subtitle: z.string(),
+      // New case study layout: when `projectName` is set the page uses it.
+      // projectName = short name (H1 and home card), title = second line, subtitle = lead, description = intro.
+      projectName: z.string().optional(),
+      role: z.string().optional(),
+      responsibilities: z.array(z.string()).optional(),
+      status: z.string().optional(),
+      slides: z
+        .array(
+          z.object({
+            image: image(),
+            alt: z.string(),
+            fit: z.enum(["cover", "contain"]).default("cover"),
+          }),
+        )
+        .optional(),
       tags: z.array(z.string()),
       featured: z.boolean(),
       featureImageSmall: image(),

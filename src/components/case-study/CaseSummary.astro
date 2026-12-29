@@ -1,0 +1,32 @@
+---
+/*
+  Challenge, Approach and Outcome at the top of a case study.
+  Pass the text as props from the MDX so it stays next to the rest of the project copy.
+*/
+interface Props {
+  challenge: string;
+  approach: string;
+  outcome: string;
+  className?: string;
+}
+
+const { challenge, approach, outcome, className = "" } = Astro.props;
+const items = [
+  { heading: "Challenge", text: challenge },
+  { heading: "Approach", text: approach },
+  { heading: "Outcome", text: outcome },
+];
+---
+
+<section aria-label="Summary" class:list={["mx-auto w-full max-w-7xl px-6 lg:px-16", className]}>
+  <div class="grid grid-cols-1 gap-x-12 gap-y-10 border-t border-ink pt-8 md:grid-cols-3">
+    {
+      items.map((item) => (
+        <div>
+          <h2 class="label">{item.heading}</h2>
+          <p class="body mt-3 text-muted">{item.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

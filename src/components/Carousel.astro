@@ -1,0 +1,171 @@
+---
+/*
+  Shared scroll-snap carousel (home projects, project page images).
+  Pass the slides as <li class="carousel-card shrink-0 snap-start"> children.
+
+  size="card"  home project cards (about 40vw, capped at 48rem)
+  size="wide"  project page images (about 70vw, capped at 52.5rem)
+  desktopArrows  show the prev/next arrows from md up as well (they always show on mobile)
+  Dots are mobile only.
+*/
+interface Props {
+  label: string;
+  itemLabel: string;
+  dotLabels: string[];
+  size?: "card" | "wide";
+  desktopArrows?: boolean;
+}
+
+const { label, itemLabel, dotLabels, size = "card", desktopArrows = false } = Astro.props;
+---
+
+<section aria-label={label} class="carousel" data-carousel data-size={size}>
+  <ul
+    class="carousel-track flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:gap-6"
+    data-carousel-track
+  >
+    <slot />
+  </ul>
+
+  <div
+    class:list={[
+      "mx-auto mt-6 flex max-w-7xl items-center justify-between px-6 lg:px-16",
+      desktopArrows ? "md:justify-end md:gap-3" : "md:hidden",
+    ]}
+  >
+    <button
+      type="button"
+      data-carousel-prev
+      class="inline-flex size-12 items-center justify-center rounded-full border border-ink text-ink disabled:opacity-30"
+    >
+      <span class="sr-only">Previous {itemLabel}</span>
+      <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+      </svg>
+    </button>
+    <div class="flex items-center gap-1 md:hidden" data-carousel-dots>
+      {
+        dotLabels.map((dotLabel, i) => (
+          <button type="button" data-carousel-dot={i} class="group flex size-6 items-center justify-center">
+            <span class="sr-only">Go to {itemLabel} {i + 1}: {dotLabel}</span>
+            <span class="block size-2 rounded-full bg-gray-300 group-aria-[current=true]:bg-ink" />
+          </button>
+        ))
+      }
+    </div>
+    <button
+      type="button"
+      data-carousel-next
+      class="inline-flex size-12 items-center justify-center rounded-full border border-ink text-ink disabled:opacity-30"
+    >
+      <span class="sr-only">Next {itemLabel}</span>
+      <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  .carousel {
+    /* Left edge of the page content, so the first slide lines up with the headline */
+    --gutter: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .carousel {
+      --gutter: calc(max(0px, (100vw - 80rem) / 2) + 4rem);
+    }
+  }
+
+  .carousel-track {
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Slides are passed in through the slot, so they need :global to be styled from here */
+
+  /* size="card": mobile one card with the next peeking in; desktop neighbours peek on both sides.
+     Capped at 48rem (768px) so cards do not grow huge on large screens. */
+  .carousel[data-size="card"] :global(.carousel-card) {
+    width: 82vw;
+  }
+
+  @media (min-width: 768px) {
+    .carousel[data-size="card"] :global(.carousel-card) {
+      width: min(42vw, 48rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .carousel[data-size="card"] :global(.carousel-card) {
+      width: min(40vw, 48rem);
+    }
+  }
+
+  /* size="wide": project page images, the next slide always peeks in */
+  .carousel[data-size="wide"] :global(.carousel-card) {
+    width: 85vw;
+  }
+
+  @media (min-width: 768px) {
+    .carousel[data-size="wide"] :global(.carousel-card) {
+      width: min(70vw, 52.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-carousel-track]");
+    const prev = root.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-carousel-next]");
+    const dots = root.querySelectorAll<HTMLButtonElement>("[data-carousel-dot]");
+    if (!track) return;
+
+    const cards = Array.from(track.children) as HTMLElement[];
+
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft);
+
+    const current = () => {
+      // At the far right the last card can never reach the left edge, so count it as current
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) return cards.length - 1;
+      // Otherwise: the card whose left edge is closest to the scroll position
+      const x = track.scrollLeft + pad();
+      let best = 0;
+      cards.forEach((card, i) => {
+        if (Math.abs(card.offsetLeft - x) < Math.abs(cards[best].offsetLeft - x)) best = i;
+      });
+      return best;
+    };
+
+    const goTo = (i: number) => {
+      const index = Math.max(0, Math.min(cards.length - 1, i));
+      track.scrollTo({ left: cards[index].offsetLeft - pad() });
+    };
+
+    const update = () => {
+      const i = current();
+      dots.forEach((dot, d) => dot.setAttribute("aria-current", String(d === i)));
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === cards.length - 1;
+    };
+
+    prev?.addEventListener("click", () => goTo(current() - 1));
+    next?.addEventListener("click", () => goTo(current() + 1));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    update();
+  });
+</script>

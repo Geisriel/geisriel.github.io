@@ -1,0 +1,54 @@
+---
+interface Props {
+  lead: string;
+  intro: string;
+  role?: string;
+  responsibilities?: string[];
+  status?: string;
+}
+
+const { lead, intro, role, responsibilities, status } = Astro.props;
+---
+
+<div class="mx-auto w-full max-w-7xl px-6 lg:px-16">
+  <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+    <!-- Reading order: lead and intro first, facts after. On desktop the facts sit on the left. -->
+    <div class="order-1 md:order-2 md:col-span-8">
+      <p class="heading4">{lead}</p>
+      <p class="body mt-6 max-w-2xl text-muted">{intro}</p>
+    </div>
+
+    <dl class="order-2 flex flex-col gap-6 md:order-1 md:col-span-4">
+      {
+        role && (
+          <div>
+            <dt class="label">Role</dt>
+            <dd class="caption mt-1 text-muted">{role}</dd>
+          </div>
+        )
+      }
+      {
+        responsibilities && responsibilities.length > 0 && (
+          <div>
+            <dt class="label">Responsibilities</dt>
+            <dd class="caption mt-1 text-muted">
+              <ul>
+                {responsibilities.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )
+      }
+      {
+        status && (
+          <div>
+            <dt class="label">Status</dt>
+            <dd class="caption mt-1 text-muted">{status}</dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+</div>

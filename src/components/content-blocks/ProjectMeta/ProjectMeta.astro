@@ -1,31 +1,29 @@
 ---
 interface Props {
-  role: string;
-  scope: string;
-  collaborators: string;
-  status: string;
+  role?: string;
+  responsibilities?: string;
+  collaborators?: string;
+  status?: string;
 }
 
-const { role, scope, collaborators, status } = Astro.props;
+const { role, responsibilities, collaborators, status } = Astro.props;
+const items = [
+  { label: "Role", value: role },
+  { label: "Responsibilities", value: responsibilities },
+  { label: "Collaborators", value: collaborators },
+  { label: "Status", value: status },
+].filter((item) => item.value);
 ---
 
 <div class="mx-auto max-w-7xl px-6 lg:px-16 mb-16 md:mb-48">
   <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-gray-200 pt-8">
-    <div>
-      <p class="small text-muted mb-1">Role</p>
-      <p class="small text-muted">{role}</p>
-    </div>
-    <div>
-      <p class="small text-muted mb-1">Scope</p>
-      <p class="small text-muted">{scope}</p>
-    </div>
-    <div>
-      <p class="small text-muted mb-1">Collaborators</p>
-      <p class="small text-muted">{collaborators}</p>
-    </div>
-    <div>
-      <p class="small text-muted mb-1">Status</p>
-      <p class="small text-muted">{status}</p>
-    </div>
+    {
+      items.map((item) => (
+        <div>
+          <p class="small text-muted mb-1">{item.label}</p>
+          <p class="small text-muted">{item.value}</p>
+        </div>
+      ))
+    }
   </div>
 </div>

@@ -1,6 +1,9 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import { Typography } from "@ui-library";
+import Carousel from "@components/Carousel.astro";
+import CaseHeader from "@components/case-study/CaseHeader.astro";
+import CaseLead from "@components/case-study/CaseLead.astro";
 
 import { Image } from "astro:assets";
 
@@ -22,15 +25,79 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, subtitle, description, featureImageLarge, headerLayout } =
-  project.data;
+const {
+  title,
+  projectName,
+  subtitle,
+  description,
+  featureImageLarge,
+  headerLayout,
+  company,
+  companyLogo,
+  role,
+  responsibilities,
+  status,
+  slides,
+} = project.data;
+
+// New case study layout is used when the project has a projectName
+const isCaseStudy = Boolean(projectName);
+const pageTitle = isCaseStudy && company ? `${projectName} · ${company}` : (projectName ?? title);
 ---
 
-<Layout title="Projects">
+<Layout title={pageTitle}>
   <main id="main-content" class="flex flex-col">
 
+    <!-- New case study layout: header, image carousel, lead and facts -->
+    {isCaseStudy && (
+      <>
+        <CaseHeader projectName={projectName!} title={title} company={company} companyLogo={companyLogo} />
+        {slides && slides.length > 0 && (
+          <div class="mt-10 mb-16 md:mt-14 md:mb-24">
+            <Carousel
+              label="Project images"
+              itemLabel="image"
+              size="wide"
+              desktopArrows
+              dotLabels={slides.map((slide) => slide.alt)}
+            >
+              {slides.map((slide) => (
+                <li class="carousel-card shrink-0 snap-start">
+                  <div
+                    class:list={[
+                      "aspect-[4/3] overflow-hidden rounded-xl md:aspect-[84/52]",
+                      slide.fit === "contain" ? "bg-gray-100 p-4 md:p-8" : "",
+                    ]}
+                  >
+                    <Image
+                      src={slide.image}
+                      alt={slide.alt}
+                      widths={[640, 960, 1280, 1680]}
+                      sizes="(min-width: 768px) min(70vw, 840px), 85vw"
+                      class:list={[
+                        "size-full",
+                        slide.fit === "contain" ? "object-contain" : "object-cover",
+                      ]}
+                    />
+                  </div>
+                </li>
+              ))}
+            </Carousel>
+          </div>
+        )}
+        <CaseLead
+          lead={subtitle}
+          intro={description}
+          role={role}
+          responsibilities={responsibilities}
+          status={status}
+        />
+        <div class="mb-16 md:mb-24"></div>
+      </>
+    )}
+
     <!-- Header: centered (default) -->
-    {headerLayout === "centered" && (
+    {!isCaseStudy && headerLayout === "centered" && (
       <div class="mx-auto w-full items-center max-w-3xl text-center mt-20 px-6 mb-16 md:mb-32">
         <Typography class="mb-4" variant="heading1" as="h1">{title}</Typography>
         {subtitle && (
@@ -41,7 +108,7 @@ const { title, subtitle, description, featureImageLarge, headerLayout } =
     )}
 
     <!-- Header: image left, text right -->
-    {headerLayout === "imageLeft" && (
+    {!isCaseStudy && headerLayout === "imageLeft" && (
       <div class="w-full bg-[#F4F1ED] mb-16 md:mb-32">
         <div class="mx-auto max-w-7xl px-6 lg:px-16 pt-20 pb-16 md:pb-24">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">

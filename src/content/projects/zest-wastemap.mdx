@@ -10,6 +10,24 @@ featured: true
 featureImageSmall: "./images/zest-wastemap/featureImageSmall.png"
 featureImageLarge: "./images/zest-wastemap/featureImageLarge.png"
 headerLayout: "imageLeft"
+projectName: "Factory Wastemap"
+role: "Strategic Product Designer"
+responsibilities:
+  - "Product definition"
+  - "Problem framing"
+  - "Flows and interface design"
+  - "Pilot support"
+status: "In active pilot and rollout with manufacturing customers"
+slides:
+  - image: "./images/zest-wastemap/featureImageLarge.png"
+    alt: "A person in a factory holding a laptop that shows the Zest dashboard with waste charts"
+    fit: "cover"
+  - image: "./images/zest-wastemap/wastemapUI1.png"
+    alt: "The Zest Wastemap in phase view, listing preparation, production and finishing with weights, costs and losses"
+    fit: "contain"
+  - image: "./images/zest-wastemap/wastemapUI2.png"
+    alt: "The Zest Wastemap in stage view with expanded stages showing inputs, outputs and losses per stage"
+    fit: "contain"
 tags:
   - Product Design
   - Data Visualisation
@@ -21,6 +39,7 @@ import FeatureGrid from "@content-blocks/FeatureGrid/FeatureGrid.astro";
 import FeatureGridItem from "@content-blocks/FeatureGrid/FeatureGridItem.astro";
 import Section from "@content-blocks/Section/Section.astro";
 import ProjectMeta from "@content-blocks/ProjectMeta/ProjectMeta.astro";
+import CaseSummary from "@components/case-study/CaseSummary.astro";
 import ScrollScalingImage from "@components/ScrollScalingImage.astro";
 
 import breadFactoryIllustration from "@content/projects/images/zest-wastemap/breadFactoryIllustration.png";
@@ -33,20 +52,12 @@ import wastemapUI2 from "@content/projects/images/zest-wastemap/wastemapUI2.png"
 
 <div class="not-prose">
 
-  <FeatureGrid className="mb-16 md:mb-48">
-    <FeatureGridItem
-      title="Challenge"
-      description="Food manufacturers are under pressure to cut waste and emissions, but often lack a clear view of where in production food is turning into waste and why. That makes it difficult to avoid losses early, and means they carry unnecessary cost, carbon and compliance risk."
-    />
-    <FeatureGridItem
-      title="Approach"
-      description="The waste map brings together data from across the factory into a stage‑by‑stage view of how food moves through production, where it is lost, and where it ends up."
-    />
-    <FeatureGridItem
-      title="Outcome"
-      description="The waste map now gives manufacturers a shared, clear picture of their biggest waste hotspots and opportunities, becoming the natural starting point for reduction, redistribution, and wider optimisation work."
-    />
-  </FeatureGrid>
+  <CaseSummary
+    className="mb-16 md:mb-32"
+    challenge="Food manufacturers are under pressure to cut waste and emissions, but often lack a clear view of where in production food is turning into waste and why. That makes it difficult to avoid losses early, and means they carry unnecessary cost, carbon and compliance risk."
+    approach="The waste map brings together data from across the factory into a stage‑by‑stage view of how food moves through production, where it is lost, and where it ends up."
+    outcome="The waste map now gives manufacturers a shared, clear picture of their biggest waste hotspots and opportunities, becoming the natural starting point for reduction, redistribution, and wider optimisation work."
+  />
 
   <Section background="subtle" heading="Context & Problem">
     <TextImageBlock
@@ -130,10 +141,7 @@ import wastemapUI2 from "@content/projects/images/zest-wastemap/wastemapUI2.png"
   </Section>
 
   <ProjectMeta
-    role="Strategic Product Designer"
-    scope="End‑to‑end product definition and design for the Waste Map: framing the problem, designing flows and interface, and supporting early pilots."
     collaborators="Zest founders, Data Scientist, Full-stack Engineer, Product Manager"
-    status="In active pilot and rollout with manufacturing customers"
   />
 
 </div>
